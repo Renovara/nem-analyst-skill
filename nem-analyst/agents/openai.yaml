@@ -1,0 +1,4 @@
+interface:
+  display_name: "NEM Analyst"
+  short_description: "Analyse Australian NEM data with Databricks"
+  default_prompt: "Use $nem-analyst to analyse Australian NEM market data from the Renovara Databricks catalog."

@@ -1,0 +1,43 @@
+DISPATCH_OFFER_TRK:
+    table_name: silver_next_day_dispatch_dispatch_offertrk
+    display_name: Dispatch Offer TRK
+    table_comment:
+      DISPATCHOFFERTRK is the energy and ancillary service bid tracking table
+      for the Dispatch process. It identifies which bids from BIDDAYOFFER and BIDPEROFFER
+      were applied for a given unit and bid type for each dispatch interval. Data is confidential
+      until the next trading day, when it becomes public.
+    primary_keys:
+      - BIDTYPE
+      - DUID
+      - SETTLEMENTDATE
+    indexes:
+      - LASTCHANGED
+      - DUID
+    visibility: Private; Public Next-Day
+    update_frequency: Every 5 minutes
+    approx_records_per_day: 250000
+    schema:
+      - column: SETTLEMENTDATE
+        data_type: STRING
+        mandatory: true
+        comment: Dispatch interval end (parsed to timestamp in silver).
+      - column: DUID
+        data_type: STRING
+        mandatory: true
+        comment: Dispatchable unit identifier.
+      - column: BIDTYPE
+        data_type: STRING
+        mandatory: true
+        comment: Bid type identifier – the ancillary service to which the bid applies.
+      - column: BIDSETTLEMENTDATE
+        data_type: TIMESTAMP
+        mandatory: false
+        comment: Settlement date of bid applied.
+      - column: BIDOFFERDATE
+        data_type: TIMESTAMP
+        mandatory: false
+        comment: Offer date of bid applied.
+      - column: LASTCHANGED
+        data_type: TIMESTAMP
+        mandatory: false
+        comment: Last date and time record changed.

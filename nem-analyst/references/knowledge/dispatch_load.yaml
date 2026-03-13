@@ -1,0 +1,136 @@
+DISPATCH_UNIT_SOLUTION:
+    table_name: silver_next_day_dispatch_dispatch_unit_solution
+    display_name: Dispatch Unit Solution
+    table_comment:
+      DISPATCHLOAD set out the current SCADA MW and target MW for each dispatchable unit,
+      including relevant Frequency Control Ancillary Services (FCAS) enabling targets for
+      each five minutes and additional fields to handle the new Ancillary Services functionality.
+      Fast Start Plant status is indicated by dispatch mode.
+    primary_keys:
+      - DUID
+      - INTERVENTION
+      - RUNNO
+      - SETTLEMENTDATE
+    indexes:
+      - SETTLEMENTDATE
+      - DUID
+    schema:
+      - column: SETTLEMENTDATE
+        data_type: string
+        comment: Market date and time starting at 04:05
+      - column: RUNNO
+        data_type: SMALLINT
+        comment: Dispatch run number; always 1
+      - column: DUID
+        data_type: STRING
+        comment: Dispatchable unit identifier
+      - column: TRADETYPE
+        data_type: TINYINT
+        comment: Not used
+      - name: DISPATCHINTERVAL
+        type: BIGINT
+        comment: Dispatch period identifier, from 001 to 288 in format YYYYMMDDPPP
+      - name: INTERVENTION
+        type: TINYINT
+        mandatory: true
+        comment: Intervention flag; 1 = intervention run, 0 = normal
+      - name: CONNECTIONPOINTID
+        type: STRING
+        comment: Connection point identifier for DUID
+      - name: DISPATCHMODE
+        type: TINYINT
+        comment: "Dispatch mode for fast start plant (0\u20134)"
+      - name: AGCSTATUS
+        type: TINYINT
+        comment: "Automatic Generation Control status: 1 = on, 0 = off"
+      - name: INITIALMW
+        type: DECIMAL(15,5)
+        comment: Initial MW at start of period
+      - name: TOTALCLEARED
+        type: DECIMAL(15,5)
+        comment: Target MW for end of period
+      - name: RAMPDOWNRATE
+        type: DECIMAL(15,5)
+        comment: Ramp down rate used in dispatch (min of bid or telemetered rate)
+      - name: RAMPUPRATE
+        type: DECIMAL(15,5)
+        comment: Ramp up rate used in dispatch (min of bid or telemetered rate)
+      - name: LOWER5MIN
+        type: DECIMAL(15,5)
+        comment: Lower 5-minute reserve target
+      - name: LOWER60SEC
+        type: DECIMAL(15,5)
+        comment: Lower 60-second reserve target
+      - name: LOWER6SEC
+        type: DECIMAL(15,5)
+        comment: Lower 6-second reserve target
+      - name: RAISE5MIN
+        type: DECIMAL(15,5)
+        comment: Raise 5-minute reserve target
+      - name: RAISE60SEC
+        type: DECIMAL(15,5)
+        comment: Raise 60-second reserve target
+      - name: RAISE6SEC
+        type: DECIMAL(15,5)
+        comment: Raise 6-second reserve target
+      - name: MARGINALVALUE
+        type: DECIMAL(15,5)
+        comment: Marginal $ value for energy
+      - name: VIOLATIONDEGREE
+        type: DECIMAL(15,5)
+        comment: Violation MW energy
+      - name: LASTCHANGED
+        type: TIMESTAMP
+        comment: Last date and time record changed
+      - name: LOWERREG
+        type: DECIMAL(15,5)
+        comment: Lower regulation reserve target
+      - name: RAISEREG
+        type: DECIMAL(15,5)
+        comment: Raise regulation reserve target
+      - name: AVAILABILITY
+        type: DECIMAL(15,5)
+        comment: Bid energy availability
+      - name: RAISE6SECFLAGS
+        type: TINYINT
+        comment: "Raise 6s status flag (bitmask 0\u20134): 0=unavailable, 1=enabled, 3=trapped, 4=stranded"
+      - name: LOWER6SECFLAGS
+        type: TINYINT
+        comment: "Lower 6s status flag (bitmask 0\u20134): 0=unavailable, 1=enabled, 3=trapped, 4=stranded"
+      - name: RAISE60SECFLAGS
+        type: TINYINT
+        comment: "Raise 60s status flag (bitmask 0\u20134)"
+      - name: LOWER60SECFLAGS
+        type: TINYINT
+        comment: "Lower 60s status flag (bitmask 0\u20134)"
+      - name: RAISE5MINFLAGS
+        type: TINYINT
+        comment: "Raise 5m status flag (bitmask 0\u20134)"
+      - name: LOWER5MINFLAGS
+        type: TINYINT
+        comment: "Lower 5m status flag (bitmask 0\u20134)"
+      - name: RAISEREGFLAGS
+        type: TINYINT
+        comment: "Raise regulation flag (bitmask 0\u20134)"
+      - name: LOWERREGFLAGS
+        type: TINYINT
+        comment: "Lower regulation flag (bitmask 0\u20134)"
+      - name: RAISEREGACTUALAVAILABILITY
+        type: DECIMAL(16,6)
+        comment: Trapezium-adjusted raise regulation availability
+      - name: LOWER6SECACTUALAVAILABILITY
+        type: DECIMAL(16,6)
+        comment: Trapezium-adjusted lower 6s availability
+      - name: LOWER60SECACTUALAVAILABILITY
+        type: DECIMAL(16,6)
+        comment: Trapezium-adjusted lower 60s availability
+      - name: LOWER5MINACTUALAVAILABILITY
+        type: DECIMAL(16,6)
+        comment: Trapezium-adjusted lower 5m availability
+      - name: LOWERREGACTUALAVAILABILITY
+        type: DECIMAL(16,6)
+        comment: Trapezium-adjusted lower regulation availability
+      - name: SEMIDISPATCHCAP
+        type: TINYINT
+        comment: Boolean flag (0/1) indicating if target is capped
+  
